@@ -2,79 +2,79 @@
   "_meta": {
     "description": "Konteks iklim musiman terkurasi manual dari rilis BMKG (tanpa API). Diperbarui tiap dasarian/bulan oleh maintainer; UI menampilkan banner bila `validUntil` belum lewat, selain itu menampilkan 'perlu pembaruan'.",
     "howToUpdate": "Cek rilis BMKG (bmkg.go.id -> Iklim -> Prediksi musim / ENSO-IOD dasarian) & Staklim Aceh; cek silang NOAA CPC ENSO Diagnostics (bulanan): https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml; perbarui angka, tanggal rilis, sumber, validUntil. CI menjalankan `npm run check:outlook` (gagal bila kedaluwarsa, peringatan bila <= 14 hari).",
-    "lastReviewed": "2026-11-02",
-    "cadence": "BMKG menerbitkan analisis atmosfer per dasarian dan buletin bulanan; NOAA CPC menerbitkan diskusi ENSO bulanan. Pembaruan berikutnya NOAA CPC: 2026-11-12."
+    "lastReviewed": "2026-12-13",
+    "cadence": "BMKG menerbitkan analisis atmosfer per dasarian dan buletin bulanan; NOAA CPC menerbitkan diskusi ENSO bulanan. Pembaruan berikutnya NOAA CPC: 2027-01-14."
   },
   "current": {
-    "issuedAt": "2026-10-23",
-    "validUntil": "2026-11-26",
+    "issuedAt": "2026-12-03",
+    "validUntil": "2027-01-13",
     "enso": {
       "phase": "El Niño",
       "strength": "sangat kuat",
-      "nino34Dasarian": 3.19,
-      "index3Month": 3.05,
-      "note": "Anomali suhu muka laut Niño-3.4 Dasarian II Oktober +3,19 °C; indeks ENSO tiga bulanan ASO +3,05 (sumber BMKG). Nilai ini memakai periode dan indeks berbeda dari NOAA CPC; jangan dibandingkan langsung.",
-      "nino34Period": "Dasarian II Oktober 2026 (BMKG)",
-      "index3MonthPeriod": "ASO: Agustus–September–Oktober 2026 (BMKG)"
+      "nino34Dasarian": 3.38,
+      "index3Month": 3.26,
+      "note": "Anomali suhu muka laut Niño-3.4 Dasarian III November +3,38 °C; indeks ENSO tiga bulanan SON +3,26 (sumber BMKG). BMKG memprediksi El Niño 2026 bertahan hingga awal 2027. Nilai ini memakai periode dan indeks berbeda dari NOAA CPC; jangan dibandingkan langsung.",
+      "nino34Period": "Dasarian III November 2026 (BMKG)",
+      "index3MonthPeriod": "SON: September–Oktober–November 2026 (BMKG)"
     },
     "iod": {
       "phase": "positif",
-      "index": 0.765,
-      "period": "Dasarian II Oktober 2026 (BMKG); indeks bulanan September +0,72",
-      "note": "IOD dasarian +0,765; indeks bulanan September +0,72 (sumber BMKG). BMKG memprediksi IOD berpeluang tetap positif hingga akhir 2026."
+      "index": 0.186,
+      "period": "Dasarian III November 2026 (BMKG); indeks bulanan November +0,53",
+      "note": "IOD dasarian +0,186; indeks bulanan November +0,53 (sumber BMKG). IOD masih fase positif namun melemah; BMKG memprediksi indeks IOD berpeluang masuk fase Netral mulai akhir 2026."
     },
     "season": {
-      "status": "peralihan kemarau ke hujan",
-      "rainyOnset": "November–Desember 2026; 8,3% wilayah (58 ZOM) sudah masuk musim hujan per Dasarian II Oktober — termasuk Aceh; awal musim hujan mundur di 61,08% wilayah Indonesia.",
+      "status": "musim hujan meluas",
+      "rainyOnset": "41,3% wilayah (289 ZOM) sudah masuk musim hujan per Dasarian III November — meliputi sebagian besar Sumatera termasuk Aceh. Curah hujan Desember I–III umumnya Menengah–Tinggi (50–300 mm/dasarian); hujan >150 mm/dasarian berpeluang di sebagian Aceh mulai Desember II–III.",
       "peak": "Desember 2026–Februari 2027",
-      "note": "BMKG memprakirakan sebagian Sumatra (termasuk Aceh) masuk musim hujan November 2026, sisanya Desember. Dasarian I November: presipitasi menengah dominan (77,72% wilayah); hujan signifikan harian tetap mungkin meski akumulasi dasarian rendah–menengah. Dampak El Niño berkurang saat hujan setempat konsisten."
+      "note": "BMKG memprakirakan hujan >300 mm/bulan berpeluang tinggi di sebagian Aceh pada Desember 2026–Januari 2027. Tidak ada peringatan dini kekeringan meteorologis untuk Dasarian I Desember. Dampak El Niño terhadap curah hujan berkurang saat hujan setempat konsisten, namun tutupan awan masih di bawah klimatologis."
     },
     "implications": {
       "id": [
-        "Masa peralihan: kekeringan masih mungkin terjadi di sela hujan lokal; kendalikan air kebun dan awasi titik api.",
-        "Saat hujan deras datang setelah masa kering, waspadai lereng retak, luapan sungai, dan longsor.",
-        "Musim hujan diprediksi lebih pendek dari normal (51,90% wilayah) — atur jadwal tanam/penjemuran lebih ketat."
+        "Musim hujan sudah meluas di Sumatera termasuk Aceh: manfaatkan jendela hujan untuk tanam, namun risiko karhutla belum sepenuhnya hilang di sela periode kering.",
+        "Hujan deras pertama setelah kemarau panjang: waspadai lereng retak, luapan sungai, dan longsor.",
+        "Curah hujan tinggi berpeluang di sebagian Aceh Des II–III dan Januari: siapkan saluran drainase kebun dan lindungi hasil panen dari kelembapan."
       ]
     },
     "sources": [
       {
-        "title": "BMKG — Analisis Dinamika Atmosfer Dasarian II Oktober 2026 (23 Okt 2026)",
-        "url": "https://www.bmkg.go.id/iklim/dinamika-atmosfer/analisis-dinamika-atmosfer-dasarian-ii-oktober-2026"
+        "title": "BMKG — Analisis Dinamika Atmosfer Dasarian III November 2026 (3 Des 2026)",
+        "url": "https://www.bmkg.go.id/iklim/dinamika-atmosfer/analisis-dinamika-atmosfer-dasarian-iii-november-2026"
       },
       {
-        "title": "BMKG — Prediksi Musim Hujan 2026/2027 di Indonesia (2 Okt 2026)",
-        "url": "https://www.bmkg.go.id/iklim/prediksi-musim/prediksi-musim-hujan-2026-2027-di-indonesia"
+        "title": "BMKG — Update Informasi Iklim Dasarian III November 2026 (PDF, 1 Des 2026)",
+        "url": "https://content.bmkg.go.id/wp-content/uploads/2026.12.01_Update-Informasi-Iklim-Dasarian-III-November.pdf"
       },
       {
-        "title": "NOAA CPC — ENSO Diagnostic Discussion (8 Okt 2026)",
+        "title": "NOAA CPC — ENSO Diagnostic Discussion (10 Des 2026)",
         "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
       }
     ],
     "cpcCrossCheck": {
-      "issuedAt": "2026-10-08",
-      "source": "NOAA CPC ENSO Diagnostic Discussion (8 Okt 2026)",
-      "nino34": 2.1,
-      "nino3": 3.0,
-      "nino12": 3.9,
-      "outlook": "El Nino kuat-sangat kuat hingga Jan-Mar 2027 (peluang >83%); peluang >= +2.5C RONI: 54% SON, 83% OND, 70% NDJ",
-      "nextIssue": "2026-11-12",
+      "issuedAt": "2026-12-10",
+      "source": "NOAA CPC ENSO Diagnostic Discussion (10 Des 2026)",
+      "nino34": 2.3,
+      "nino3": 3.6,
+      "nino12": 5.0,
+      "outlook": "El Nino kuat-sangat kuat hingga Jan-Mar 2027 (peluang >81%); El Nino berpeluang memuncak 1-2 bulan ke depan sebelum melemah; peluang >= +2.5C RONI turun menjadi 1 dari 4 untuk NDJ",
+      "nextIssue": "2027-01-14",
       "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
-      "note": "Cek silang NOAA CPC (8 Okt) melaporkan Niño-3.4 +2,1 °C dan peluang El Niño kuat hingga sangat kuat. Angka NOAA dan BMKG tidak dibandingkan langsung karena periode pelaporan dan cara penghitungan indeksnya berbeda.",
-      "nino34Period": "September 2026 (NOAA CPC, laporan 8 Okt 2026)"
+      "note": "Cek silang NOAA CPC (10 Des) melaporkan Niño-3.4 +2,3 °C (sedikit turun dari bulan sebelumnya) dan El Niño Advisory berlanjut. Angka NOAA dan BMKG tidak dibandingkan langsung karena periode pelaporan dan cara penghitungan indeksnya berbeda.",
+      "nino34Period": "November 2026 (NOAA CPC, laporan 10 Des 2026)"
     }
   },
   "history": [
-    {
-      "issuedAt": "2026-10",
-      "validUntil": "2026-11-10",
-      "supersededAt": "2026-10-16",
-      "note": "Validitas diperpanjang ke 2026-11-12 setelah cek silang NOAA CPC (temuan audit F-14); angka BMKG tidak berubah."
-    },
     {
       "issuedAt": "2026-10-13",
       "validUntil": "2026-11-12",
       "supersededAt": "2026-11-02",
       "note": "Ditimpa Dasarian II Oktober 2026 (rilis BMKG 23 Okt) saat audit kesegaran 2 Nov 2026."
+    },
+    {
+      "issuedAt": "2026-10-23",
+      "validUntil": "2026-11-26",
+      "supersededAt": "2026-12-13",
+      "note": "Ditimpa Dasarian III November 2026 (rilis BMKG 3 Des) saat audit kesegaran 13 Des 2026; validitas sebelumnya sudah lewat 17 hari."
     }
   ]
 }
