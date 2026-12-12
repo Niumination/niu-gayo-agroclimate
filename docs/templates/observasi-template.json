@@ -1,0 +1,35 @@
+[
+  {
+    "stationId": "STASIUN-CONTOH-01",
+    "observedAt": "2026-12-13T06:00:00+07:00",
+    "jenis": "mukaAir",
+    "nilai": 12.35,
+    "unit": "m",
+    "quality": "belum-diverifikasi",
+    "segmen": "contoh-segmen",
+    "_meta": {
+      "stationId": "WAJIB — id stasiun resmi. Harus terdaftar di STASIUN_DAS pada src/domain/observations.js; daftar itu WAJIB diisi/dikonfirmasi ke BWS Sumatera I & BMKG (daftar awal ber-flag dasVerified:false — jangan anggap sahih sebelum konfirmasi).",
+      "observedAt": "WAJIB — waktu ukur ISO-8601 dengan zona waktu (mis. +07:00 WIB)",
+      "jenis": "WAJIB — salah satu dari: 'mukaAir' (AWLR, satuan m), 'curahHujan' (AWS/ombrometer, satuan mm), 'debit' (AWLR/PDA, satuan m3/s)",
+      "nilai": "WAJIB — angka ≥ 0",
+      "unit": "opsional — bila kosong dipakai satuan kanonis sesuai jenis (m / mm / m3/s)",
+      "quality": "opsional — status mutu catatan; bawaan 'belum-diverifikasi'. Contoh lain: 'terverifikasi-otomatis', 'terverifikasi-manual'",
+      "segmen": "opsional — segmen DAS (string). Pemetaan stasiun → DAS/segmen hanya SAHIH dari daftar eksplisit STASIUN_DAS; nilai di sini hanya fallback bila stasiun tak terdaftar. Jangan menebak dari titik terdekat.",
+      "cara-pakai": "Salin entri ini, ganti dengan catatan observasi nyata dari AWLR BWS / AWS BMKG / laporan BPBD. Catatan gagal validasi dikumpulkan, tidak menghentikan ingest baris lain."
+    }
+  },
+  {
+    "stationId": "STASIUN-CONTOH-02",
+    "observedAt": "2026-12-13T07:00:00+07:00",
+    "jenis": "curahHujan",
+    "nilai": 18.5,
+    "unit": "mm"
+  },
+  {
+    "stationId": "STASIUN-CONTOH-03",
+    "observedAt": "2026-12-13T07:00:00+07:00",
+    "jenis": "debit",
+    "nilai": 42.1,
+    "unit": "m3/s"
+  }
+]
