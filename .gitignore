@@ -4,6 +4,7 @@ dist-ssr/
 *.local
 .DS_Store
 server/data/
+server/data/vulnerability.json
 .env
 
 # Browser gerbang a11y (CI memasangnya di sini)
