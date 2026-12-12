@@ -19,6 +19,7 @@
 //   /api/convective    — H-PETIR indeks konvektif ECMWF+GFS per lokasi (TTL 30 menit)
 //   /api/flood         — H-BANJIR+ debit GloFAS 4 sel DAS Peusangan + anomali klimatologi (TTL 6 jam)
 //   /api/external-reports — laporan warga PetaBencana.id untuk Gayo (CC BY-NC, TTL 10 menit)
+//   /api/triage       — A3 urutan prioritas triage internal (?hazard=<id> ?levelMin=waspada|bahaya|ekstrem); hanya id wilayah + prioritas + 'n/a', tanpa nilai mentah
 import http from 'node:http'
 import { PORT, PROXY_TTL_MIN, ENSEMBLE_TTL_MIN, ALERTS_TTL_MIN, WN2_TTL_MIN, BMKG_TTL_MIN, AQ_TTL_MIN, ARCHIVE_TTL_MIN, FIRMS_TTL_MIN, FIRMS_MAP_KEY, HAZARDS_TTL_MIN, HAZARDS_ENABLED, QUAKE_TTL_MIN, VOLCANO_TTL_MIN, CONVECTIVE_TTL_MIN, FLOOD_TTL_MIN, PETABENCANA_TTL_MIN } from './config.js'
 import { BUILD_INFO } from './buildInfo.js'
@@ -34,6 +35,7 @@ import { seasonalInfoExtended } from '../src/domain/seasonal.js'
 import climateOutlook from '../src/data/hazards/climateOutlook.json' with { type: 'json' }
 import disasterHistory from '../src/data/disasterHistory.json' with { type: 'json' }
 import { validateReport, rateLimited, submitReport, recentReports, readToken, clientIp } from './reports.js'
+import { loadVulnerability } from './vulnerability.js'
 import { getHazardsForLocation, getHazardsAll, archiveSnapshot } from './hazards.js'
 import { runAlertCycle, readFeed } from './alerts.js'
 import { getQuakes, quakesForLocation } from './bmkgQuake.js'
@@ -157,6 +159,7 @@ const handler = createHandler({
   SPI_BASELINE, computeSpi, assessDrought, seasonalInfoExtended, climateOutlook, disasterHistory,
   readFeed, runAlertCycle, toCapXml,
   validateReport, rateLimited, submitReport, recentReports, clientIp,
+  loadVulnerability,
   PKG_VERSION, BUILD_INFO, HAZARDS_ON, FIRMS_MAP_KEY, readToken, imergProbe,
   onCacheCleared: () => { prewarm('flush').catch(() => {}) },
 })

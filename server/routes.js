@@ -10,6 +10,9 @@
  */
 import crypto from 'node:crypto'
 import { assessSources } from '../src/domain/sourceHealth.js'
+import { LEVEL_ORDER, normalizeLevel } from '../src/domain/hazards/levels.js'
+import { triage } from '../src/domain/triage.js'
+import { loadVulnerability as defaultLoadVulnerability } from './vulnerability.js'
 
 /** F-13 — header keamanan dasar untuk seluruh respons. */
 export const SECURITY_HEADERS = {
@@ -86,6 +89,7 @@ export function createHandler(ctx) {
       SPI_BASELINE, computeSpi, assessDrought, seasonalInfoExtended, climateOutlook, disasterHistory,
       readFeed, runAlertCycle, toCapXml,
       validateReport, rateLimited, submitReport, recentReports, clientIp,
+      loadVulnerability = defaultLoadVulnerability,
       PKG_VERSION, BUILD_INFO = {}, HAZARDS_ON, FIRMS_MAP_KEY, readToken, onCacheCleared,
   } = ctx
   return async (req, res) => {
@@ -275,6 +279,29 @@ export function createHandler(ctx) {
         const id = url.searchParams.get('location')
         if (!id || !VALID_LOCATIONS.has(id)) return json(res, 400, { error: "parameter 'location' wajib dan harus id lokasi yang valid" })
         return json(res, 200, await convectiveGet(id))
+      }
+      // A3 (adopsi GeoFlux) — urutan prioritas triage internal (BIRUKAN INTERNAL, bukan API publik).
+      // HANYA id wilayah + prioritas + 'n/a' — nilai mentah KK/desil TIDAK PERNAH keluar.
+      // Kerentanan tidak pernah mengubah level bahaya; data hilang/rusak → semua prioritas 'n/a'.
+      if (path === '/api/triage') {
+        const levelMin = url.searchParams.get('levelMin')
+        if (levelMin && !['waspada', 'bahaya', 'ekstrem'].includes(levelMin)) {
+          return json(res, 400, { error: "parameter 'levelMin' bila diisi harus: waspada | bahaya | ekstrem" })
+        }
+        const hazard = url.searchParams.get('hazard')
+        const all = await hazardsAllGet()
+        const wilayah = (all.locations ?? [])
+          .map((l) => ({ id: l.id, level: hazard ? (l.levels?.[hazard] ?? 'n/a') : (l.worst ?? 'n/a') }))
+          .filter((w) => !levelMin || LEVEL_ORDER[normalizeLevel(w.level)] >= LEVEL_ORDER[levelMin])
+        const kerentanan = loadVulnerability()
+        const { kandidat, tersembunyi } = triage(wilayah, kerentanan)
+        return json(res, 200, {
+          generatedAt: new Date().toISOString(),
+          count: kandidat.length,
+          tersembunyi,
+          // `prioritas` peringkat dalam kelas bahaya sama (1 = teratas); null → dilaporkan 'n/a'.
+          kandidat: kandidat.map((k) => ({ id: k.id, level: k.level, prioritas: typeof k.prioritas === 'number' ? k.prioritas : 'n/a' })),
+        })
       }
       // Fase 2.4 H-BANJIR+ — FR-BJR-1/2/3: debit GloFAS 4 sel DAS Peusangan + anomali vs klimatologi
       if (path === '/api/flood') {
