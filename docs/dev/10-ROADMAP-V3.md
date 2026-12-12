@@ -42,12 +42,21 @@
 | **D-5** | Gerak (≤ 300 ms, umpan balik tekan) & area aman (`viewport-fit=cover`) | ✅ **SELESAI (P5, 2026-10-16)** — token `--ease-enter`/`--ease-exit`, 0 denyut bermakna, 0 durasi > 300 ms, umpan balik tekan di 26 tempat/15 berkas, `viewport-fit=cover` + safe-area header & nav, `theme-color` dinamis; `tests/motionContract.test.js` (9 uji → 377) |
 | **D-6** | Pengaman: `check:contrast --strict` + ESLint `jsx-a11y` + uji browser manual (pa11y/axe) | ✅ **SELESAI (P6, 2026-10-16)** — `check:contrast --strict` di CI sejak P1 · `npm run lint` (ESLint + jsx-a11y + react-hooks) 0 temuan + langkah CI · jalur uji browser terdokumentasi (`docs/how-to/09-uji-browser-a11y.md`, `.pa11yci.json`, ratchet) |
 
-## 3. Yang sengaja tidak dilakukan
+## 3. Adopsi GeoFlux (A0–A8, riset 12 Des 2026)
+
+Sumber: `~/GEOFLUX-ADOPSI-KE-AGROCLIMATE-2026-12-12.md` (arsip riset di luar repo). Adopsi clean-room — tidak ada kode/teks/desain GeoFlux yang disalin.
+
+| Paket | Status 13 Des 2026 |
+|---|---|
+| A3 — Kerentanan & triage dua tahap | 🟡 **implementasi selesai & live**: `src/domain/triage.js` (murni/offline) · `server/vulnerability.js` (loader tahan rusak) · endpoint internal `GET /api/triage` (`?hazard=`, `?levelMin=`; hanya id wilayah + prioritas + `'n/a'` — nilai mentah KK/desil tidak pernah keluar; kerentanan tidak pernah mengubah level) · template `docs/templates/vulnerability-template.json` · uji `tests/triage.test.js` + `tests/triageServer.test.js`. **Belum**: berkas data resmi `server/data/vulnerability.json` (gitignored) belum diisi dari Pemkab/BPBD → semua `prioritas` `'n/a'` sampai data agregat resmi masuk |
+| A1, A2, A4–A8 | belum dimulai (lihat dokumen adopsi); kontrak integritas banjir (A4 tahap awal) didraft di `docs/dev/12-KONTRAK-INTEGRITAS-BANJIR.md` |
+
+## 4. Yang sengaja tidak dilakukan
 - Memberi label "peringatan dini resmi" pada keluaran apa pun — mandat BMKG/BPBD/PVMBG.
 - Mengumpulkan data pribadi pelapor (tetap anonim, tanpa lokasi presisi).
 - Menambah pustaka UI/grafik besar; semua grafik tetap SVG inline.
 
-## 4. Indikator keputusan untuk memulai v3
+## 5. Indikator keputusan untuk memulai v3
 1. Laporan validasi musim hujan 2026/27 tersedia (POD/FAR per bahaya).
 2. Minimal satu mitra institusi (BPBD/Staklim/Dinkes) menunjuk narahubung.
 3. Cron Telegram berjalan ≥ 60 hari tanpa insiden (lihat `/healthz`).

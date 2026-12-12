@@ -27,6 +27,7 @@ Semua endpoint menerima **GET** kecuali disebut lain. `location` = id sentra dar
 | `/api/convective?location=<id>` | indeks konvektif ECMWF × GFS 12 jam (CAPE, LI, hembusan, hujan es) | `CONVECTIVE_TTL_MIN` (30) | |
 | `/api/flood` | debit GloFAS 4 sel DAS Peusangan + anomali vs klimatologi | `FLOOD_TTL_MIN` (360) | label **model**, bukan muka air terukur |
 | `/api/external-reports` | laporan warga PetaBencana.id untuk Gayo | `PETABENCANA_TTL_MIN` (10) | CC BY-NC 4.0 — tampil saja, bukan kebenaran lapangan |
+| `/api/triage[?hazard=<id>&levelMin=waspada\|bahaya\|ekstrem]` | **endpoint internal** — urutan prioritas triage dua tahap A3 (adopsi GeoFlux). Tahap 1 saring level < `levelMin` (default `waspada`); tahap 2 urutkan jumlah KK rentan (desil 1) di dalam kelas bahaya sama | — | membaca `server/data/vulnerability.json` (gitignored, agregat resmi; loader tahan rusak `server/vulnerability.js`). Respons HANYA `{id, level, prioritas, tersembunyi}` — nilai mentah KK/desil **tidak pernah** keluar; data kerentanan tidak ada/kedaluwarsa → semua `prioritas: 'n/a'` (bukan 0); kerentanan **tidak pernah** mengubah level bahaya. `levelMin` tak dikenal → `400` |
 
 ## 3. Registry bahaya & peringatan
 
@@ -48,7 +49,7 @@ Semua endpoint menerima **GET** kecuali disebut lain. `location` = id sentra dar
 
 ## Kontrak & keamanan
 
-- **Header keamanan** pada **semua** respons (JSON maupun CAP XML): `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`.
+- **Header keamanan** pada **semua** respons (JSON maupun CAP XML): `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN` (Sprint C·III/F-19: `SAMEORIGIN` agar iframe situs sendiri tetap sah), `Referrer-Policy: no-referrer`, `Strict-Transport-Security`, `Permissions-Policy`, `Cross-Origin-Resource-Policy: same-site`, `Content-Security-Policy` (`default-src 'none'` untuk respons API).
 - **`POST /api/alerts/run`**: bila `ALERTS_CRON_TOKEN` terisi, wajib header `x-cron-token` (dibandingkan constant-time). Salah → `403`; metode salah → `405`.
 - **Pola degraded**: sumber yang gagal **tidak** membuat endpoint `5xx`. Bentuk responsnya tetap, dengan `degraded: true` + `error`, dan bila ada nilai terakhir tersimpan maka nilai itu dipakai beserta `retrievedAt`. Uji `scripts/smoke.mjs` menegakkan aturan ini.
 - **Kunci rate limit laporan** (`POST /api/reports`): `cf-connecting-ip` bila ada (ditimpa Cloudflare), selain itu alamat soket. `x-forwarded-for` **diabaikan** kecuali operator menyalakan `TRUST_PROXY_XFF=1` — nilai itu ditulis klien, jadi memakainya sebagai kunci membuat batas 5/jam bisa dilewati hanya dengan mengganti header tiap permintaan.
