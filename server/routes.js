@@ -84,7 +84,7 @@ export function createHandler(ctx) {
     VALID_LOCATIONS, LOCATIONS, peek, cacheStats, clearCache,
       weatherGet, ensembleGet, alertsGet, bmkgGet, aqGet, aqSummaryGet, archiveGet,
       hotspotsGet, hotspotsForLocation, fireGet, fireSummaryGet,
-      quakesAllGet, quakesForLocation, volcanoGet, convectiveGet, floodGet, externalReportsGet,
+      quakesAllGet, quakesForLocation, volcanoGet, convectiveGet, floodGet, externalReportsGet, newsGet,
       hazardsGet, hazardsAllGet, consensusGet,
       SPI_BASELINE, computeSpi, assessDrought, seasonalInfoExtended, climateOutlook, disasterHistory,
       readFeed, runAlertCycle, toCapXml,
@@ -310,6 +310,12 @@ export function createHandler(ctx) {
       // Fase 2.4b — FR-BJR-6: laporan warga PetaBencana.id (CC BY-NC 4.0) tersaring Gayo
       if (path === '/api/external-reports') {
         return json(res, 200, await externalReportsGet())
+      }
+      // FR-NEWS — berita bencana media lokal (RSS): atribusi + link keluar; KONTEKS, bukan sinyal peringatan.
+      if (path === '/api/news') {
+        const limit = Math.min(50, Math.max(1, Number(url.searchParams.get('limit')) || 20))
+        const data = await newsGet()
+        return json(res, 200, { ...data, total: data.items?.length ?? 0, items: (data.items ?? []).slice(0, limit) })
       }
       if (path === '/api/consensus') {
         const id = url.searchParams.get('location')

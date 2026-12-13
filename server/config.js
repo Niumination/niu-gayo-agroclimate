@@ -59,3 +59,11 @@ export const FLOOD_CELLS = [
 // Fase 2.4b — PetaBencana.id (CC BY-NC 4.0), laporan Aceh, saring Aceh Tengah/Bener Meriah/Gayo Lues + radius 60 km, cache 10 menit (FR-BJR-6).
 export const PETABENCANA_API = process.env.PETABENCANA_API || 'https://data.petabencana.id/reports'
 export const PETABENCANA_TTL_MIN = Number(process.env.PETABENCANA_TTL_MIN || 10)
+
+// FR-NEWS — agregator berita bencana media (RSS) untuk konteks riwayat kejadian (bukan sinyal alarm).
+export const NEWS_TTL_MIN = Number(process.env.NEWS_TTL_MIN || 60)
+export const NEWS_FEEDS = [
+  { name: 'ANTARA News Aceh', url: 'https://aceh.antaranews.com/rss/aceh-tengah.xml' },
+  { name: 'Lintas Gayo', url: 'https://lintasgayo.com/feed/' },
+  { name: 'Aksara Media Aceh', url: 'https://aksaramediaaceh.com/feed' },
+]

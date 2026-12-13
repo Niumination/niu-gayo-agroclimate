@@ -19,9 +19,10 @@
 //   /api/convective    — H-PETIR indeks konvektif ECMWF+GFS per lokasi (TTL 30 menit)
 //   /api/flood         — H-BANJIR+ debit GloFAS 4 sel DAS Peusangan + anomali klimatologi (TTL 6 jam)
 //   /api/external-reports — laporan warga PetaBencana.id untuk Gayo (CC BY-NC, TTL 10 menit)
+//   /api/news          — FR-NEWS berita bencana media lokal (RSS, atribusi + link; konteks, bukan sinyal; TTL 60 menit)
 //   /api/triage       — A3 urutan prioritas triage internal (?hazard=<id> ?levelMin=waspada|bahaya|ekstrem); hanya id wilayah + prioritas + 'n/a', tanpa nilai mentah
 import http from 'node:http'
-import { PORT, PROXY_TTL_MIN, ENSEMBLE_TTL_MIN, ALERTS_TTL_MIN, WN2_TTL_MIN, BMKG_TTL_MIN, AQ_TTL_MIN, ARCHIVE_TTL_MIN, FIRMS_TTL_MIN, FIRMS_MAP_KEY, HAZARDS_TTL_MIN, HAZARDS_ENABLED, QUAKE_TTL_MIN, VOLCANO_TTL_MIN, CONVECTIVE_TTL_MIN, FLOOD_TTL_MIN, PETABENCANA_TTL_MIN } from './config.js'
+import { PORT, PROXY_TTL_MIN, ENSEMBLE_TTL_MIN, ALERTS_TTL_MIN, WN2_TTL_MIN, BMKG_TTL_MIN, AQ_TTL_MIN, ARCHIVE_TTL_MIN, FIRMS_TTL_MIN, FIRMS_MAP_KEY, HAZARDS_TTL_MIN, HAZARDS_ENABLED, QUAKE_TTL_MIN, VOLCANO_TTL_MIN, CONVECTIVE_TTL_MIN, FLOOD_TTL_MIN, PETABENCANA_TTL_MIN, NEWS_TTL_MIN } from './config.js'
 import { BUILD_INFO } from './buildInfo.js'
 import { cached, clearCache, cacheStats, peek } from './cache.js'
 import { getWeatherForLocation, fetchEnsemble, fetchAllAlerts, computeConsensus } from './openMeteo.js'
@@ -43,6 +44,7 @@ import { getVolcanoStatus } from './magma.js'
 import { getConvective } from './convective.js'
 import { getFlood } from './flood.js'
 import { getExternalReports } from './petabencana.js'
+import { getNews } from './news.js'
 import { computeSpi, loadSpiBaseline } from './spi.js'
 import { toCapXml } from '../src/domain/alert.js'
 import { parseEnabled } from '../src/domain/hazards/index.js'
@@ -113,6 +115,8 @@ const floodGet = () =>
     return data
   }).catch((err) => ({ retrievedAt: new Date().toISOString(), degraded: true, error: err.message, cells: [], worst: null }))
 const externalReportsGet = () => cached('petabencana:aceh', PETABENCANA_TTL_MIN * 60_000, () => getExternalReports())
+// FR-NEWS — berita bencana media (RSS); TTL 60 menit, payload degraded bila semua sumber gagal.
+const newsGet = () => cached('news:all', NEWS_TTL_MIN * 60_000, () => getNews())
 const SPI_BASELINE = loadSpiBaseline()
 const hazardsGet = (id) =>
   cached(`hazards:${id}`, HAZARDS_TTL_MIN * 60_000, () =>
@@ -154,7 +158,7 @@ const handler = createHandler({
   VALID_LOCATIONS, LOCATIONS, peek, cacheStats, clearCache,
   weatherGet, ensembleGet, alertsGet, bmkgGet, aqGet, aqSummaryGet, archiveGet,
   hotspotsGet, hotspotsForLocation, fireGet, fireSummaryGet,
-  quakesAllGet, quakesForLocation, volcanoGet, convectiveGet, floodGet, externalReportsGet,
+  quakesAllGet, quakesForLocation, volcanoGet, convectiveGet, floodGet, externalReportsGet, newsGet,
   hazardsGet, hazardsAllGet, consensusGet,
   SPI_BASELINE, computeSpi, assessDrought, seasonalInfoExtended, climateOutlook, disasterHistory,
   readFeed, runAlertCycle, toCapXml,

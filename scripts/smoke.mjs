@@ -43,6 +43,7 @@ const ENDPOINTS = [
   '/api/convective?location=takengon',
   '/api/flood',
   '/api/external-reports',
+  '/api/news?limit=3',
   '/api/hazards?location=takengon',
   '/api/hazards?location=all',
   '/api/alerts/feed?hours=1',
