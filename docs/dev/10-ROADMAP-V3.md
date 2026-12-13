@@ -49,7 +49,7 @@ Sumber: `~/GEOFLUX-ADOPSI-KE-AGROCLIMATE-2026-12-12.md` (arsip riset di luar rep
 | Paket | Status 13 Des 2026 |
 |---|---|
 | A3 — Kerentanan & triage dua tahap | 🟡 **implementasi selesai & live**: `src/domain/triage.js` (murni/offline) · `server/vulnerability.js` (loader tahan rusak) · endpoint internal `GET /api/triage` (`?hazard=`, `?levelMin=`; hanya id wilayah + prioritas + `'n/a'` — nilai mentah KK/desil tidak pernah keluar; kerentanan tidak pernah mengubah level) · template `docs/templates/vulnerability-template.json` · uji `tests/triage.test.js` + `tests/triageServer.test.js`. **Belum**: berkas data resmi `server/data/vulnerability.json` (gitignored) belum diisi dari Pemkab/BPBD → semua `prioritas` `'n/a'` sampai data agregat resmi masuk |
-| A1, A2, A4–A8 | belum dimulai (lihat dokumen adopsi); kontrak integritas banjir (A4 tahap awal) didraft di `docs/dev/12-KONTRAK-INTEGRITAS-BANJIR.md` |
+| A1, A2, A4–A8 | **A4 — integritas banjir: implementasi selesai** — `src/domain/floodIntegrity.js` (murni: freshness/cellIntegrity/cellUncertainty/globalIntegrity/snapshotSignals) · `server/floodIntegrity.js` (`decorateFlood` aditif untuk `/api/flood` + status freshness atomik-tahan-rusak) · endpoint `GET /api/freshness` (11 sumber, view-only, penghitung kegagalan dipersistensi `server/data/freshness-state.json`) · arsip harian memuat `signals` provenance (A6 tahap awal) · FloodCard: pita p25–p75, baris integritas, limitations, catatan ambang belum dikalibrasi · uji `tests/floodIntegrity.test.js` (14). Sisa A4: uji regresi visual UI di perangkat | A1, A2, A5–A8 belum dimulai |
 
 ## 4. Yang sengaja tidak dilakukan
 - Memberi label "peringatan dini resmi" pada keluaran apa pun — mandat BMKG/BPBD/PVMBG.
