@@ -9,6 +9,7 @@ import { evaluateAll, summarize, parseEnabled, HAZARD_IDS } from '../src/domain/
 import { assessDrought } from '../src/domain/hazards/drought.js'
 import { HAZARDS_ENABLED } from './config.js'
 import { computeSpi } from './spi.js'
+import { snapshotSignals } from '../src/domain/floodIntegrity.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 // F-18: dapat diarahkan lewat HAZARD_ARCHIVE_DIR (relatif akar repo atau absolut).
@@ -179,10 +180,12 @@ export function archiveSnapshot(all, { now = new Date().toISOString(), dir = DEF
   } catch { /* file baru */ }
   const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', hour12: false }).format(new Date(now)))
   let added = 0
+  const fullById = new Map((all._full ?? []).map((r) => [r.id, r]))
   for (const r of all.locations ?? []) {
     if (r.degraded && !Object.keys(r.levels ?? {}).length) continue
     if (doc.snapshots.some((s) => s.location === r.id && s.hour === hour)) continue
-    doc.snapshots.push({ at: now, hour, location: r.id, worst: r.worst, levels: r.levels, active: r.active })
+    // A4 §3 — provenance (floodCell / retrievedAt per sumber) dari baris penuh; kosong bila tidak diketahui.
+    doc.snapshots.push({ at: now, hour, location: r.id, worst: r.worst, levels: r.levels, active: r.active, signals: snapshotSignals(fullById.get(r.id) ?? r) })
     added++
   }
   if (added) fs.writeFileSync(file, JSON.stringify(doc))

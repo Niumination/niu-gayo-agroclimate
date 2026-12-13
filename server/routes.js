@@ -12,6 +12,7 @@ import crypto from 'node:crypto'
 import { assessSources } from '../src/domain/sourceHealth.js'
 import { LEVEL_ORDER, normalizeLevel } from '../src/domain/hazards/levels.js'
 import { triage } from '../src/domain/triage.js'
+import { freshnessPayload } from './floodIntegrity.js'
 import { loadVulnerability as defaultLoadVulnerability } from './vulnerability.js'
 
 /** F-13 — header keamanan dasar untuk seluruh respons. */
@@ -85,6 +86,7 @@ export function createHandler(ctx) {
       weatherGet, ensembleGet, alertsGet, bmkgGet, aqGet, aqSummaryGet, archiveGet,
       hotspotsGet, hotspotsForLocation, fireGet, fireSummaryGet,
       quakesAllGet, quakesForLocation, volcanoGet, convectiveGet, floodGet, externalReportsGet, newsGet,
+      freshnessSourcesGet = null,
       hazardsGet, hazardsAllGet, consensusGet,
       SPI_BASELINE, computeSpi, assessDrought, seasonalInfoExtended, climateOutlook, disasterHistory,
       readFeed, runAlertCycle, toCapXml,
@@ -306,6 +308,12 @@ export function createHandler(ctx) {
       // Fase 2.4 H-BANJIR+ — FR-BJR-1/2/3: debit GloFAS 4 sel DAS Peusangan + anomali vs klimatologi
       if (path === '/api/flood') {
         return json(res, 200, await floodGet())
+      }
+      // A4 — kesegaran & integritas 11 sumber (bentuk sama dengan /healthz) + penghitung kegagalan
+      // beruntun yang dipersistensi. View-only: tidak memicu fetch upstream; hanya peek cache.
+      if (path === '/api/freshness') {
+        if (!freshnessSourcesGet) return json(res, 503, { error: 'freshness tidak tersedia' })
+        return json(res, 200, freshnessPayload(freshnessSourcesGet()))
       }
       // Fase 2.4b — FR-BJR-6: laporan warga PetaBencana.id (CC BY-NC 4.0) tersaring Gayo
       if (path === '/api/external-reports') {

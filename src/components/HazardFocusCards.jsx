@@ -125,15 +125,15 @@ function DischargeChart({ cell }) {
   const padL = 30
   const padB = 16
   const n = d.time.length
-  const all = [...d.discharge, ...d.climMedian, ...d.climP95, ...(d.max ?? [])].filter((v) => v != null)
+  const all = [...d.discharge, ...d.climMedian, ...d.climP95, ...(d.p75 ?? []), ...(d.p25 ?? [])].filter((v) => v != null)
   const maxV = Math.max(1, ...all) * 1.1
   const x = (i) => padL + (i / Math.max(1, n - 1)) * (W - padL - 4)
   const y = (v) => H - padB - (v / maxV) * (H - padB - 6)
   const path = (arr) => arr.map((v, i) => (v == null ? null : `${i === 0 || arr[i - 1] == null ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`)).filter(Boolean).join(' ')
-  const band = d.min && d.max && d.min.some((v) => v != null) ? `${d.max.map((v, i) => (v == null ? '' : `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`)).join(' ')} ${[...d.min].reverse().map((v, j) => (v == null ? '' : `L${x(n - 1 - j).toFixed(1)},${y(v).toFixed(1)}`)).join(' ')} Z` : null
+  const band = d.p75?.some((v) => v != null) && d.p25?.some((v) => v != null) ? `${d.p75.map((v, i) => (v == null ? '' : `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`)).join(' ')} ${[...d.p25].reverse().map((v, j) => (v == null ? '' : `L${x(n - 1 - j).toFixed(1)},${y(v).toFixed(1)}`)).join(' ')} Z` : null
   const todayX = x(cell.todayIdx ?? 0)
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={`Debit GloFAS sel ${cell.name} 14 hari dengan median dan p95 klimatologi`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={`Debit GloFAS sel ${cell.name} 14 hari dengan pita 25–75% model, median dan p95 klimatologi`}>
       {band && <path d={band} fill="#2b6cb0" opacity="0.12" />}
       {d.climP95.some((v) => v != null) && <path d={path(d.climP95)} fill="none" stroke="var(--color-level-bahaya)" strokeWidth="1" strokeDasharray="3 3" opacity="0.8" />}
       {d.climMedian.some((v) => v != null) && <path d={path(d.climMedian)} fill="none" stroke="#2f855a" strokeWidth="1" strokeDasharray="4 2" opacity="0.9" />}
@@ -151,24 +151,39 @@ export function FloodCard({ hazards, flood }) {
   if (!r || r.level === 'n/a' || !flood?.cells?.length) return null
   const cell = flood.cells.find((c) => c.id === r.flags?.cell) ?? flood.cells[0]
   const status = r.level === 'rendah' ? 'Belum terlihat peningkatan aliran yang menonjol.' : r.level === 'waspada' ? 'Pantau sungai dan hindari bantaran saat hujan deras.' : 'Jauhi bantaran sungai dan ikuti arahan petugas setempat.'
+  // A4 — status integritas (teks berbeda per keadaan, bukan hanya warna).
+  const integ = flood.integrity?.status ?? 'ok'
+  const integLabel = integ === 'stale' ? 'Pembaruan tertunda' : integ === 'partial' || integ === 'degraded' ? 'Sebagian data tidak tersedia' : null
+  const integTone = integ === 'ok' ? '' : 'text-husk-deep dark:text-husk-soft'
+  const unc = cell?.uncertainty
+  const limits = (integ === 'ok' ? (cell?.integrity?.limitations ?? []) : (flood.integrity?.limitations ?? [])).slice(0, 3)
   return (
-    <Shell title="Risiko Luapan Sungai Peusangan" subtitle="Pantau perubahan aliran sungai dan kondisi di sekitar." level={r.level} ariaLabel="Risiko luapan Sungai Peusangan" footer={`Data aliran sungai merupakan perkiraan, bukan pengukuran langsung.${cell.stale ? ' Pembaruan tertunda; data terakhir masih ditampilkan.' : ''}`}>
+    <Shell title="Risiko Luapan Sungai Peusangan" subtitle="Pantau perubahan aliran sungai dan kondisi di sekitar." level={r.level} ariaLabel="Risiko luapan Sungai Peusangan" footer={`Data aliran sungai merupakan perkiraan, bukan pengukuran langsung.${cell.stale || integ === 'stale' ? ' Pembaruan tertunda; data terakhir masih ditampilkan.' : ''}`}>
       <p className={`text-body font-medium ${TONE[r.level]}`}>{status}</p>
+      {integLabel && <p className={`text-caption font-medium ${integTone}`}>{integLabel}</p>}
       <details>
         <summary className="min-h-11 inline-flex cursor-pointer items-center underline underline-offset-2 text-caption text-ink-muted dark:text-mist-subtle">Grafik, angka, dan sumber aliran sungai</summary>
         <div className="mt-2 space-y-3">
           <p className="text-caption text-ink-muted dark:text-mist-muted">{r.headline}</p>
           <DischargeChart cell={cell} />
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-caption text-ink-muted dark:text-mist-muted">
-            <span><span className="inline-block w-3 border-t-2 border-[#2b6cb0] align-middle mr-1" />aliran (garis tebal) · pita = kisaran perkiraan</span>
+            <span><span className="inline-block w-3 border-t-2 border-[#2b6cb0] align-middle mr-1" />aliran (garis tebal) · pita = rentang 25–75% model</span>
             <span><span className="inline-block w-3 border-t border-dashed border-[#2f855a] align-middle mr-1" />nilai tengah musiman</span>
             <span><span className="inline-block w-3 border-t border-dashed border-level-bahaya align-middle mr-1" />batas persentil 95</span>
           </div>
           <div className="grid grid-cols-3 gap-3">
             <Metric label="Perkiraan aliran hari ini" value={num(cell.today?.discharge, 1)} unit="m³/s" />
-            <Metric label="Dibandingkan nilai tengah" value={num(cell.today?.ratio, 2)} unit="×" />
+            <Metric label={unc?.p25 != null && unc?.p75 != null ? 'Rentang 25–75% hari ini' : 'Dibandingkan nilai tengah'} value={unc?.p25 != null && unc?.p75 != null ? `${num(unc.p25, 1)}–${num(unc.p75, 1)}` : num(cell.today?.ratio, 2)} unit={unc?.p25 != null && unc?.p75 != null ? 'm³/s' : '×'} />
             <Metric label={`Puncak ${ddmm(cell.peak?.date)}`} value={num(cell.peak?.ratio, 2)} unit="×" />
           </div>
+          {unc?.interpretation && <p className="text-caption text-ink-muted dark:text-mist-muted">{unc.interpretation}</p>}
+          {cell.integrity?.distanceKm == null && <p className="text-caption text-ink-muted dark:text-mist-muted">Tidak ada stasiun ukur sungai yang terhubung; nilai berasal dari model GloFAS.</p>}
+          {limits.length > 0 && (
+            <ul className="text-caption text-ink-muted dark:text-mist-muted list-disc list-inside">
+              {limits.map((l) => <li key={l}>{l}</li>)}
+            </ul>
+          )}
+          {flood.thresholdsCalibrated === false && <p className="text-caption text-husk-deep dark:text-husk-soft">Ambang banjir belum dikalibrasi dengan data lokal; angka bersifat indikatif.</p>}
           {flood.cells.length > 1 && (
             <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-caption">
               {flood.cells.map((c) => (

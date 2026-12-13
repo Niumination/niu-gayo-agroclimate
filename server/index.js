@@ -22,6 +22,8 @@
 //   /api/news          — FR-NEWS berita bencana media lokal (RSS, atribusi + link; konteks, bukan sinyal; TTL 60 menit)
 //   /api/triage       — A3 urutan prioritas triage internal (?hazard=<id> ?levelMin=waspada|bahaya|ekstrem); hanya id wilayah + prioritas + 'n/a', tanpa nilai mentah
 import http from 'node:http'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { PORT, PROXY_TTL_MIN, ENSEMBLE_TTL_MIN, ALERTS_TTL_MIN, WN2_TTL_MIN, BMKG_TTL_MIN, AQ_TTL_MIN, ARCHIVE_TTL_MIN, FIRMS_TTL_MIN, FIRMS_MAP_KEY, HAZARDS_TTL_MIN, HAZARDS_ENABLED, QUAKE_TTL_MIN, VOLCANO_TTL_MIN, CONVECTIVE_TTL_MIN, FLOOD_TTL_MIN, PETABENCANA_TTL_MIN, NEWS_TTL_MIN } from './config.js'
 import { BUILD_INFO } from './buildInfo.js'
 import { cached, clearCache, cacheStats, peek } from './cache.js'
@@ -43,6 +45,7 @@ import { getQuakes, quakesForLocation } from './bmkgQuake.js'
 import { getVolcanoStatus } from './magma.js'
 import { getConvective } from './convective.js'
 import { getFlood } from './flood.js'
+import { decorateFlood, recordFreshnessObservation, withFailureCounters } from './floodIntegrity.js'
 import { getExternalReports } from './petabencana.js'
 import { getNews } from './news.js'
 import { computeSpi, loadSpiBaseline } from './spi.js'
@@ -87,6 +90,7 @@ const fireSummaryGet = () => cached('fire:all', PROXY_TTL_MIN * 60_000, () => ge
 // v2 registry bahaya (ADR-12) — satu evaluasi per sentra (TTL 10 menit), ringkasan 15 sentra + arsip harian (1.10b, best-effort).
 const HAZARDS_ON = parseEnabled(HAZARDS_ENABLED)
 const PKG_VERSION = BUILD_INFO.version
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 // Fase 2.1 / 2.2b — gempa BMKG (TTL 2 menit) & Burni Telong MAGMA (TTL 60 menit); payload degraded tidak di-cache lama.
 const quakesAllGet = () =>
   cached('quakes:all', QUAKE_TTL_MIN * 60_000, async () => {
@@ -112,12 +116,53 @@ const floodGet = () =>
   cached('flood:all', FLOOD_TTL_MIN * 60_000, async () => {
     const data = await getFlood()
     if (!data.cells?.length) throw new Error(data.degradedCells?.join('; ') || 'flood degraded')
-    return data
-  }).catch((err) => ({ retrievedAt: new Date().toISOString(), degraded: true, error: err.message, cells: [], worst: null }))
+    return decorateFlood(data)
+  }).catch((err) => decorateFlood({ retrievedAt: new Date().toISOString(), degraded: true, error: err.message, cells: [], worst: null }))
 const externalReportsGet = () => cached('petabencana:aceh', PETABENCANA_TTL_MIN * 60_000, () => getExternalReports())
 // FR-NEWS — berita bencana media (RSS); TTL 60 menit, payload degraded bila semua sumber gagal.
 const newsGet = () => cached('news:all', NEWS_TTL_MIN * 60_000, () => getNews())
 const SPI_BASELINE = loadSpiBaseline()
+// A4 — berkas status freshness (gitignored via server/data/, boleh dihapus; tahan rusak).
+const FRESHNESS_STATE_FILE = path.join(__dirname, 'data', 'freshness-state.json')
+// A4 — keadaan 11 sumber (bentuk sama dengan /healthz) + pencatatan observasi ke berkas status.
+// Dipanggil oleh /api/freshness dan /healthz; tidak pernah memicu fetch upstream (hanya peek cache).
+const freshnessSourcesGet = () => {
+  const src = (key) => {
+    const p = peek(key)
+    if (!p) return { state: 'belum-dimuat' }
+    const v = p.value ?? {}
+    return { state: v.degraded ? 'degraded' : 'ok', fresh: p.fresh, retrievedAt: v.retrievedAt ?? v.generatedAt ?? null }
+  }
+  const pAlerts = peek('alerts:all')
+  const alertsVal = pAlerts?.value ?? null
+  const st = alertsVal?.staleness
+  const alertsSrc = st
+    ? { state: st.imergCount === 0 ? 'degraded' : 'ok', fresh: pAlerts.fresh, retrievedAt: alertsVal.generatedAt ?? null }
+    : { state: 'belum-dimuat' }
+  const view = {
+    alerts: alertsSrc,
+    imerg: srcImergView(),
+    bmkgNowcast: src('bmkg:nowcast'),
+    airQuality: src('aq:all'),
+    hotspots: src('firms:all'),
+    fireDanger: src('fire:all'),
+    hazards: src('hazards:all'),
+    quakes: src('quakes:all'),
+    volcano: src('volcano:status'),
+    flood: src('flood:all'),
+    petabencana: src('petabencana:aceh'),
+  }
+  recordFreshnessObservation(view, FRESHNESS_STATE_FILE)
+  return withFailureCounters(view, FRESHNESS_STATE_FILE)
+}
+// Duplikat ringan dari logika sumber IMERG di routes.js (view-only; probe tetap milik /healthz).
+const srcImergView = () => {
+  const p = peek('alerts:all')
+  const v = p?.value ?? null
+  const st = v?.staleness
+  if (!st) return { state: 'belum-dimuat' }
+  return { state: st.imergCount === 0 ? 'degraded' : 'ok', fresh: p.fresh, retrievedAt: v.generatedAt ?? null }
+}
 const hazardsGet = (id) =>
   cached(`hazards:${id}`, HAZARDS_TTL_MIN * 60_000, () =>
     getHazardsForLocation(id, { weatherGet, aqGet, fireGet, archiveGet, reportsGet: async (l) => ({ reports: recentReports(l) }), quakesGet, volcanoGet, convectiveGet, floodGet, nowcastGet: bmkgGet, spiBaseline: SPI_BASELINE, enabled: HAZARDS_ON })
@@ -159,6 +204,7 @@ const handler = createHandler({
   weatherGet, ensembleGet, alertsGet, bmkgGet, aqGet, aqSummaryGet, archiveGet,
   hotspotsGet, hotspotsForLocation, fireGet, fireSummaryGet,
   quakesAllGet, quakesForLocation, volcanoGet, convectiveGet, floodGet, externalReportsGet, newsGet,
+  freshnessSourcesGet,
   hazardsGet, hazardsAllGet, consensusGet,
   SPI_BASELINE, computeSpi, assessDrought, seasonalInfoExtended, climateOutlook, disasterHistory,
   readFeed, runAlertCycle, toCapXml,
