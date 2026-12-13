@@ -142,6 +142,11 @@ export async function getAgroClimateData(location, { onLate } = {}) {
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null)
       .then((payload) => emitLate('externalReports', payload))
+    // FR-NEWS — berita bencana media lokal (konteks beratribusi, bukan sinyal)
+    fetchWithTimeout(api('news?limit=6'))
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then((payload) => emitLate('news', payload))
     const [bRes, hRes, sRes, aRes, fRes, dRes, qRes, vRes, kRes, gRes] = await Promise.allSettled([
       fetchWithTimeout(api('bmkg-nowcast')),
       fetchWithTimeout(api(`disaster-history?location=${encodeURIComponent(location.id)}`)),

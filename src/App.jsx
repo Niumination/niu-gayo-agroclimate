@@ -18,7 +18,7 @@ import AirQualityCard from './components/AirQualityCard'
 import FireDangerCard from './components/FireDangerCard'
 import DroughtCard from './components/DroughtCard'
 import HazardPanel from './components/HazardPanel'
-import { StormCard, FloodCard, TemperatureCard, QuakeCard, VolcanoCard, ExternalReportsCard } from './components/HazardFocusCards'
+import { StormCard, FloodCard, TemperatureCard, QuakeCard, VolcanoCard, ExternalReportsCard, NewsCard } from './components/HazardFocusCards'
 import ClimateBanner from './components/ClimateBanner'
 import DisasterHistoryCard from './components/DisasterHistoryCard'
 import EmergencyContacts from './components/EmergencyContacts'
@@ -347,6 +347,7 @@ export default function App() {
       <VolcanoCard hazards={data.hazards} volcano={data.volcano} />
       <TemperatureCard hazards={data.hazards} />
       <ExternalReportsCard externalReports={data.externalReports} />
+      <NewsCard news={data.news} />
       {/* 1.9d — riwayat multi-bahaya + FR-X-4 kontak darurat */}
       <DisasterHistoryCard history={data.disaster?.disasterHistory} location={selectedLocation} tr={tr} />
       <EmergencyContacts location={selectedLocation} hazard={data.hazards?.active?.[0]?.id ?? '*'} />

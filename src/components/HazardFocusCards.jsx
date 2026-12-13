@@ -303,6 +303,30 @@ export function ExternalReportsCard({ externalReports }) {
   )
 }
 
+/* ---------------- FR-NEWS — berita bencana media lokal (konteks beratribusi) ---------------- */
+export function NewsCard({ news }) {
+  if (!news || (news.degraded && !news.items?.length)) return null
+  const fmt = (iso) => iso ? new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', timeZone: 'Asia/Jakarta' }) : ''
+  return (
+    <Shell title="Berita Terkait Bencana" subtitle="Media berita — konteks, bukan sinyal peringatan" ariaLabel="Berita terkait bencana" footer={`${news.attribution ?? 'Berita © masing-masing media (tautan keluar)'} · Sumber: ${(news.sources ?? []).filter((s) => s.ok).map((s) => s.name).join(', ') || 'media lokal'}`}>
+      {(news.items ?? []).length === 0 ? (
+        <p className="text-body text-ink-muted dark:text-mist-muted">Belum ada pemberitaan bencana terkait wilayah Gayo dalam 14 hari terakhir.</p>
+      ) : (
+        <ul className="divide-y divide-ink/10 dark:divide-mist/10">
+          {news.items.map((n) => (
+            <li key={n.id} className="py-2">
+              <a className="text-body leading-snug underline underline-offset-2 min-h-11 inline-flex items-start" href={n.link} target="_blank" rel="noreferrer noopener">
+                {n.title}
+              </a>
+              <p className="text-caption text-ink-muted dark:text-mist-muted mt-0.5">{n.source} · {fmt(n.publishedAt)}{n.summary ? ` — ${n.summary}` : ''}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Shell>
+  )
+}
+
 /* ---------------- Interaksi lintas-bahaya ---------------- */
 export function InteractionsList({ interactions }) {
   if (!interactions?.length) return null
