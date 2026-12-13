@@ -6,28 +6,28 @@
     "cadence": "BMKG menerbitkan analisis atmosfer per dasarian dan buletin bulanan; NOAA CPC menerbitkan diskusi ENSO bulanan. Pembaruan berikutnya NOAA CPC: 2027-01-14."
   },
   "current": {
-    "issuedAt": "2026-12-03",
-    "validUntil": "2027-01-13",
+    "issuedAt": "2026-12-13",
+    "validUntil": "2027-03-13",
     "enso": {
       "phase": "El Niño",
       "strength": "sangat kuat",
-      "nino34Dasarian": 3.38,
-      "index3Month": 3.26,
-      "note": "Anomali suhu muka laut Niño-3.4 Dasarian III November +3,38 °C; indeks ENSO tiga bulanan SON +3,26 (sumber BMKG). BMKG memprediksi El Niño 2026 bertahan hingga awal 2027. Nilai ini memakai periode dan indeks berbeda dari NOAA CPC; jangan dibandingkan langsung.",
-      "nino34Period": "Dasarian III November 2026 (BMKG)",
-      "index3MonthPeriod": "SON: September–Oktober–November 2026 (BMKG)"
+      "nino34Dasarian": 3.53,
+      "index3Month": 3.41,
+      "note": "Anomali suhu muka laut Niño-3.4 Dasarian I Desember +3,53 °C; indeks ENSO tiga bulanan OND +3,41 (sumber BMKG). BMKG memprediksi El Niño 2026 bertahan hingga awal 2027, lalu secara gradual menuju Netral sekitar Mei 2027. Nilai ini memakai periode dan indeks berbeda dari NOAA CPC; jangan dibandingkan langsung.",
+      "nino34Period": "Dasarian I Desember 2026 (BMKG)",
+      "index3MonthPeriod": "OND: Oktober–November–Desember 2026 (BMKG)"
     },
     "iod": {
       "phase": "positif",
-      "index": 0.186,
-      "period": "Dasarian III November 2026 (BMKG); indeks bulanan November +0,53",
-      "note": "IOD dasarian +0,186; indeks bulanan November +0,53 (sumber BMKG). IOD masih fase positif namun melemah; BMKG memprediksi indeks IOD berpeluang masuk fase Netral mulai akhir 2026."
+      "index": 0.341,
+      "period": "Dasarian I Desember 2026 (BMKG); indeks bulanan November +0,53",
+      "note": "IOD dasarian +0,341; indeks bulanan November +0,53 (sumber BMKG). IOD masih fase positif namun melemah; BMKG memprediksi indeks IOD berpeluang masuk fase Netral hingga awal 2027."
     },
     "season": {
       "status": "musim hujan meluas",
-      "rainyOnset": "41,3% wilayah (289 ZOM) sudah masuk musim hujan per Dasarian III November — meliputi sebagian besar Sumatera termasuk Aceh. Curah hujan Desember I–III umumnya Menengah–Tinggi (50–300 mm/dasarian); hujan >150 mm/dasarian berpeluang di sebagian Aceh mulai Desember II–III.",
+      "rainyOnset": "Sebagian besar Sumatera termasuk Aceh sudah masuk musim hujan per Dasarian I Desember — BMKG menyebut Indonesia memasuki periode musim hujan (rilis sepekan 8–14 Des). Curah hujan Desember I–III umumnya Menengah–Tinggi (50–300 mm/dasarian); hujan >150 mm/dasarian berpeluang di sebagian besar Sumatera.",
       "peak": "Desember 2026–Februari 2027",
-      "note": "BMKG memprakirakan hujan >300 mm/bulan berpeluang tinggi di sebagian Aceh pada Desember 2026–Januari 2027. Tidak ada peringatan dini kekeringan meteorologis untuk Dasarian I Desember. Dampak El Niño terhadap curah hujan berkurang saat hujan setempat konsisten, namun tutupan awan masih di bawah klimatologis."
+      "note": "BMKG memprakirakan hujan >300 mm/bulan berpeluang tinggi di sebagian Aceh pada Desember 2026–Januari 2027. Hujan sangat lebat hingga ekstrem (>100 mm/hari) tercatat di beberapa wilayah pada 3–6 Des 2026; angin baratan (Monsun Asia) aktif sejak awal November 2026. Dampak El Niño terhadap curah hujan berkurang saat hujan setempat konsisten, namun tutupan awan masih di bawah klimatologis."
     },
     "implications": {
       "id": [
@@ -38,12 +38,16 @@
     },
     "sources": [
       {
-        "title": "BMKG — Analisis Dinamika Atmosfer Dasarian III November 2026 (3 Des 2026)",
-        "url": "https://www.bmkg.go.id/iklim/dinamika-atmosfer/analisis-dinamika-atmosfer-dasarian-iii-november-2026"
+        "title": "BMKG — Analisis Dinamika Atmosfer Dasarian I Desember 2026 (13 Des 2026)",
+        "url": "https://www.bmkg.go.id/iklim/analisis-dinamika-atmosfer-dasarian-i-desember-2026"
       },
       {
-        "title": "BMKG — Update Informasi Iklim Dasarian III November 2026 (PDF, 1 Des 2026)",
-        "url": "https://content.bmkg.go.id/wp-content/uploads/2026.12.01_Update-Informasi-Iklim-Dasarian-III-November.pdf"
+        "title": "BMKG — Prakiraan Cuaca Sepekan 8–14 Desember 2026: Indonesia Memasuki Periode Musim Hujan (7 Des 2026)",
+        "url": "https://www.bmkg.go.id/cuaca/potensi-hujan-sepekan/prakiraan-cuaca-indonesia-sepekan-periode-8-14-desember-2026-indonesia-memasuki-periode-musim-hujan-kesiapsiagaan-hadapi-cuaca-perlu-ditingkatkan"
+      },
+      {
+        "title": "BMKG — Buku Update Prediksi Musim PMH26/27 (ENSO-IOD dan transisi musim)",
+        "url": "https://content.bmkg.go.id/wp-content/uploads/Buku-Update-PMH2627_signDPI.pdf"
       },
       {
         "title": "NOAA CPC — ENSO Diagnostic Discussion (10 Des 2026)",
@@ -65,16 +69,16 @@
   },
   "history": [
     {
-      "issuedAt": "2026-10-13",
-      "validUntil": "2026-11-12",
-      "supersededAt": "2026-11-02",
-      "note": "Ditimpa Dasarian II Oktober 2026 (rilis BMKG 23 Okt) saat audit kesegaran 2 Nov 2026."
-    },
-    {
       "issuedAt": "2026-10-23",
       "validUntil": "2026-11-26",
+      "supersededAt": "2026-12-03",
+      "note": "Ditimpa Dasarian III November 2026 (rilis BMKG 3 Des)."
+    },
+    {
+      "issuedAt": "2026-12-03",
+      "validUntil": "2027-01-13",
       "supersededAt": "2026-12-13",
-      "note": "Ditimpa Dasarian III November 2026 (rilis BMKG 3 Des) saat audit kesegaran 13 Des 2026; validitas sebelumnya sudah lewat 17 hari."
+      "note": "Ditimpa Dasarian I Desember 2026 (rilis BMKG 13 Des) saat audit kesegaran 13 Des 2026."
     }
   ]
 }
