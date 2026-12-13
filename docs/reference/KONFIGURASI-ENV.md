@@ -35,6 +35,9 @@
 | `QUAKE_TTL_MIN` | `2` | gempa BMKG (jalur cepat 5 menit) |
 | `VOLCANO_TTL_MIN` | `60` | status MAGMA |
 | `PETABENCANA_TTL_MIN` | `10` | laporan eksternal |
+| `NEWS_TTL_MIN` | `60` | berita bencana media (RSS; baca `NEWS_FEEDS` di `server/config.js`) |
+| `NEWS_SOURCE_LIMIT` | `10` | maks item per sumber media di `/api/news` |
+| `NEWS_MAX_AGE_DAYS` | `14` | jendela umur berita yang ditampilkan |
 
 ## Perilaku & jalur data
 

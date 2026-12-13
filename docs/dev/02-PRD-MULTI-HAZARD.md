@@ -154,6 +154,7 @@ Format: **FR-{hazard}-{n}** · prioritas MoSCoW · kriteria penerimaan (AC).
 | FR-X-8 | Riwayat F4 diperluas: skema `hazard` (longsor/banjir/kebakaran/gempa/vulkanik/angin/asap), `emergencyStatus`; tambah karhutla Ketol & Celala 2026, Wih Pesam 2026, gempa 2013, status Burni Telong 2025–2026 | Must | 6 → ≥ 12 kejadian; kartu riwayat memfilter per hazard |
 | FR-X-9 | Halaman "Tentang data & batasan": sumber + lisensi + arti "estimasi" + privasi + kontak koreksi | Must | Tautan dari setiap kartu |
 | FR-X-10 | Arsip harian hazard di server (`server/data/hazard-archive/`) + skrip validasi musiman (hit rate, FAR) | Should | KPI di `08` terukur |
+| FR-NEWS-1 | Berita bencana media lokal sebagai **konteks riwayat beratribusi** (bukan sinyal): `/api/news` RSS ANTARA tag Aceh Tengah + Lintas Gayo + Aksara Media, filter kata kunci bencana + wilayah Gayo, dedup per judul/URL, TTL 60 menit, maks 10 item/sumber, jendela 14 hari; hanya judul + ringkasan singkat + link keluar + atribusi sumber; tidak pernah mengubah level bahaya / CAP | Should | Test parser fixture; kartu "Berita Terkait Bencana" dengan disclaimer |
 | FR-X-7 | Ekspor ringkasan teks (salin/bagikan ke WhatsApp) per sentra + "versi SMS" ≤ 160 karakter | Must |
 
 ### 5.10 Diseminasi — skema Alert bergaya CAP & kanal (iterasi 7)

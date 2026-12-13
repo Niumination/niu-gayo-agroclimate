@@ -66,6 +66,7 @@ Okt 2026        Nov 2026        Des 2026        Jan 2027        Feb 2027        
 | 2.3 ✅ | Modul **`badai`** (`src/domain/hazards/convective.js`, `server/convective.js`): konsensus CAPE ECMWF + LI GFS + kode 95–99 + hembusan + BMKG aktif; `agreement`, jam puncak, hujan es kualitatif, puting beliung (≥ 45 km/jam); `StormCard` strip 12 jam — **selesai Sprint 4** (§17) | FR-KONV-1…5 |
 | 2.4 ✅ | **Banjir+**: `server/flood.js` (4 sel GloFAS, cache 6 jam, nilai terakhir) + `scripts/build-flood-clim.mjs` → `server/clim/flood-clim.json` (1997–2025) + `dischargeAnomaly()` + Indeks Luapan v2 (`watershed.js`) + `FloodCard` SVG 14 hari — **selesai Sprint 4** (§18) | FR-BJR-1…5 |
 | 2.4b ✅ | `server/petabencana.js` + `/api/external-reports` (Aceh → saring 1104/1117/1113 atau ≤ 60 km, CC BY-NC) + `ExternalReportsCard` — **selesai Sprint 4** | FR-BJR-6 |
+| 2.4c ✅ | **FR-NEWS (13 Des 2026)** — `server/news.js` + `/api/news` (RSS ANTARA tag Aceh Tengah + Lintas Gayo + Aksara Media; filter kata kunci bencana + wilayah Gayo; dedup; TTL 60 menit; atribusi + link keluar) + `NewsCard` (late-emit). **Konteks riwayat, BUKAN sinyal peringatan** — tidak masuk CAP/Telegram | FR-NEWS-1 |
 | 2.5 ✅ | `src/domain/hazards/interactions.js` (5 aturan) di `evaluateAll` → `interactions[]` + daftar di `HazardPanel` — **selesai Sprint 4** (§19) | FR-X-2 |
 | 2.6 ◐ | `GET /api/alerts/feed` ✅ (Sprint 3); Web Push opt-in **ditunda** sampai VAPID key tersedia (H-9) — desain di `05-ARCHITECTURE.md` ADR-19 | FR-DIS-4/5 |
 
